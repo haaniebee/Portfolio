@@ -53,7 +53,8 @@ svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;backface-v
 #flash{position:fixed;inset:0;background:radial-gradient(circle at 50% 24%,#fff,#a78bfa88 30%,transparent 65%);opacity:0;pointer-events:none;z-index:7}
 #sheet{position:fixed;left:0;right:0;bottom:0;height:min(54vh,520px);background:var(--sheet);border-top:1px solid #4c3a7a;border-radius:28px 28px 0 0;transform:translateY(105%);z-index:8;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(18px,3vw,44px);padding:clamp(18px,3vw,36px) clamp(18px,5vw,72px);box-shadow:0 -30px 80px #000a}
 #shot{border-radius:16px;background:linear-gradient(135deg,#2a1b4d,#140c24);border:1px solid var(--line);overflow:hidden;display:grid;place-items:center;min-height:0;position:relative}
-#shot img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+#shot::before{content:"";position:absolute;inset:-24px;background:var(--bg) center/cover;filter:blur(22px) brightness(.45)}
+#shot img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
 #shot .ph{color:var(--mute);font:500 12px 'Geist Mono',monospace;text-align:center;padding:16px;line-height:1.7}
 .dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:2}
 .dot{width:22px;height:5px;border:0;border-radius:3px;background:#ffffff66;cursor:pointer;padding:0}.dot.a{background:var(--c)}
@@ -67,7 +68,7 @@ svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;backface-v
 #bar{position:absolute;top:14px;right:18px;display:flex;gap:8px}
 #bar button{width:40px;height:40px;border-radius:50%;border:1px solid #4c3a7a;background:#1f1436;color:var(--ink);font-size:18px;cursor:pointer;transition:.2s}
 #bar button:hover{background:var(--p)}
-@media(max-width:760px){#sheet{grid-template-columns:1fr;height:62vh;grid-template-rows:30% 1fr;padding-top:62px}#stage{top:36%}}
+@media(max-width:760px){#sheet{grid-template-columns:1fr;height:70vh;grid-template-rows:40% 1fr;padding-top:62px}#stage{top:36%}}
 @media(prefers-reduced-motion:reduce){#hint i{animation:none}}
 </style>
 </head>
@@ -256,7 +257,7 @@ let gt,gi=0;
 function show(j,i){
   const p=PROJECTS[j],s=$("#shot");gi=(i+p.imgs.length)%p.imgs.length;
   const im=new Image();im.alt=p.n+" image "+(gi+1);im.onload=()=>{s.querySelectorAll("img").forEach(o=>o.remove());im.style.opacity=0;s.prepend(im);anime({targets:im,opacity:1,duration:500,easing:"linear"})};
-  im.onerror=()=>{const h=s.querySelector(".ph");if(h)h.style.display="block"};im.src=p.imgs[gi];
+  im.onerror=()=>{const h=s.querySelector(".ph");if(h)h.style.display="block"};im.src=p.imgs[gi];s.style.setProperty("--bg",`url("${p.imgs[gi]}")`);
   s.querySelectorAll(".dot").forEach((d,k)=>d.classList.toggle("a",k===gi));
 }
 function fill(j){
